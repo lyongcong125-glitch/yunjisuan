@@ -1,0 +1,20 @@
+# 大文件
+douban_movies.csv
+*.tar
+*.tar.gz
+*.tgz
+离线包/
+
+# 生成的图表
+perf_comparison.png
+
+# Python
+__pycache__/
+*.pyc
+
+# Docker
+*.tar
+
+# IDE
+.vscode/
+.idea/

@@ -1,0 +1,35 @@
+# 云计算课设 - MPIJob CR（方向B备用）
+apiVersion: kubeflow.org/v1
+kind: MPIJob
+metadata:
+  name: mpi-pi
+  namespace: default
+spec:
+  slotsPerWorker: 2
+  runPolicy:
+    cleanPodPolicy: Running
+  mpiReplicaSpecs:
+    Launcher:
+      replicas: 1
+      template:
+        spec:
+          containers:
+          - name: launcher
+            image: swr.cn-north-4.myhuaweicloud.com/yun-cloud/mpi4py:latest
+            command:
+            - mpirun
+            - -n
+            - "4"
+            - python
+            - /opt/mpi/pi_mpi.py
+    Worker:
+      replicas: 2
+      template:
+        spec:
+          containers:
+          - name: worker
+            image: swr.cn-north-4.myhuaweicloud.com/yun-cloud/mpi4py:latest
+            resources:
+              requests:
+                cpu: "1"
+                memory: "1Gi"

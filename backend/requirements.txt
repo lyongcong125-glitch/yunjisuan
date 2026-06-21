@@ -1,0 +1,5 @@
+flask==3.0.0
+redis==5.0.1
+pandas==2.1.0        # 自选包：数据处理
+requests==2.31.0     # 自选包：HTTP 请求
+gunicorn==21.2.0     # 生产级 WSGI 服务器

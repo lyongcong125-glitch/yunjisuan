@@ -1,0 +1,7 @@
+FROM swr.cn-north-4.myhuaweicloud.com/yun-cloud/pyspark:v9
+
+# 复制数据集和 Python 脚本到镜像
+COPY douban_movies.csv /opt/spark/work/
+COPY data_clean.py /opt/spark/work/
+COPY sql_analysis.py /opt/spark/work/
+COPY perf_compare.py /opt/spark/work/

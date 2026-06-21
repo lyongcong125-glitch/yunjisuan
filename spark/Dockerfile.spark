@@ -1,0 +1,6 @@
+FROM swr.cn-north-4.myhuaweicloud.com/yun-cloud/pyspark:v9
+
+COPY douban_movies.csv /opt/spark/work/
+COPY spark/data_clean.py /opt/spark/work/
+COPY spark/sql_analysis.py /opt/spark/work/
+COPY spark/perf_compare.py /opt/spark/work/
